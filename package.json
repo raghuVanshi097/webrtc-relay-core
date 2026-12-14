@@ -1,0 +1,14 @@
+{
+  "name": "webrtc-relay-core",
+  "version": "0.1.0",
+  "private": false,
+  "description": "App-independent algorithms and experiments for capacity-aware WebRTC peer relay topologies.",
+  "type": "module",
+  "engines": {
+    "node": ">=14.4"
+  },
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "check": "node --check src/planner.mjs && node --check tests/run.mjs"
+  }
+}
