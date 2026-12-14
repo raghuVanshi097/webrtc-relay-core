@@ -15,7 +15,7 @@ The `watch-party` prototype mixes browser UI, Trystero/WebRTC integration, telem
 - an explicitly supplied stream bitrate estimate;
 - a safety share, maximum fan-out, and maximum depth.
 
-It returns parent assignments, forwarding peers, estimated egress, and peers that could not be placed. Capacity is conservatively converted to child slots as `floor(safetyShare × uploadBps / streamBps)`. Relay-capable peers are placed before leaves, using deterministic greedy selection. `validateTopology()` independently checks membership, connectivity, cycles, consent, fan-out/capacity, and depth constraints.
+It returns parent assignments, forwarding peers, estimated egress, and peers that could not be placed. Capacity is conservatively converted to child slots as `floor(safetyShare × uploadBps / streamBps)`. Relay-capable peers are placed before leaves, using deterministic greedy selection. `validateTopology()` independently checks membership, connectivity, cycles, consent, fan-out/capacity, and depth constraints. Run [`examples/small-room.mjs`](examples/small-room.mjs) to see a complete input/output example.
 
 This is a **baseline heuristic**, not an optimal planner. It does not yet model per-edge loss/RTT, bitrate adaptation, churn probability, fairness, stale/noisy telemetry, route-change cost, or WebRTC setup/ICE behavior. A feasible result is only feasible under the supplied capacity and bitrate assumptions; browser congestion control and other household traffic can invalidate those assumptions.
 
@@ -26,6 +26,7 @@ Requires Node.js 14.4 or newer; there are no runtime or development dependencies
 ```sh
 npm test
 npm run check
+node examples/small-room.mjs
 ```
 
 ## Design principles

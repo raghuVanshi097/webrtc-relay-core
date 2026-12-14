@@ -184,15 +184,16 @@ export function validateTopology(input, plan) {
   } catch (error) {
     return { valid: false, errors: [error.message] };
   }
+  const rootId = input.source.id;
   if (!plan || typeof plan !== 'object' || !plan.parents || typeof plan.parents !== 'object') {
     return { valid: false, errors: ['plan.parents must be an object'] };
   }
+  if (plan.rootPeerId !== rootId) errors.push('plan root does not match input source');
 
   const options = input.options || {};
   const safetyShare = options.safetyShare ?? DEFAULT_SAFETY_SHARE;
   const maxFanOut = options.maxFanOut ?? DEFAULT_MAX_FAN_OUT;
   const maxDepth = options.maxDepth ?? DEFAULT_MAX_DEPTH;
-  const rootId = input.source.id;
   const peerIds = input.peers.map((peer) => peer.id);
   const peerById = new Map(input.peers.map((peer) => [peer.id, peer]));
   const childCounts = new Map([[rootId, 0]]);

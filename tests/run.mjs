@@ -88,10 +88,12 @@ test('validator rejects cycles, disconnected nodes, and non-consenting forwarder
       { id: 'b', uploadBps: 20_000_000, relayEligible: false },
     ],
   });
-  const cycle = validateTopology(input, { parents: { a: 'b', b: 'a' } });
+  const cycle = validateTopology(input, { rootPeerId: 'source', parents: { a: 'b', b: 'a' } });
   assert.strictEqual(cycle.valid, false);
   assert.ok(cycle.errors.some((error) => error.includes('cycle')));
-  const disconnected = validateTopology(input, { parents: { a: 'missing-parent', b: 'a' } });
+  const disconnected = validateTopology(input, {
+    rootPeerId: 'source', parents: { a: 'missing-parent', b: 'a' },
+  });
   assert.ok(disconnected.errors.some((error) => error.includes('unknown parent')));
   assert.ok(disconnected.errors.some((error) => error.includes('not connected')));
 
@@ -102,9 +104,15 @@ test('validator rejects cycles, disconnected nodes, and non-consenting forwarder
       { id: 'b', uploadBps: 20_000_000, relayEligible: true },
     ],
   });
-  const unauthorized = validateTopology(unauthorizedInput, { parents: { a: 'source', b: 'a' } });
+  const unauthorized = validateTopology(unauthorizedInput, {
+    rootPeerId: 'source', parents: { a: 'source', b: 'a' },
+  });
   assert.strictEqual(unauthorized.valid, false);
   assert.ok(unauthorized.errors.some((error) => error.includes('without relay eligibility')));
+  const wrongRoot = validateTopology(unauthorizedInput, {
+    rootPeerId: 'other', parents: { a: 'source', b: 'a' },
+  });
+  assert.ok(wrongRoot.errors.some((error) => error.includes('root does not match')));
 });
 
 test('rejects malformed or ambiguous planner inputs', () => {
