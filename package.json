@@ -8,7 +8,7 @@
     "node": ">=14.4"
   },
   "scripts": {
-    "test": "node tests/run.mjs",
-    "check": "node --check src/planner.mjs && node --check tests/run.mjs"
+    "test": "node tests/run.mjs && node tests/mesh-run.mjs && node tests/telemetry-sim-run.mjs",
+    "check": "node --check src/planner.mjs && node --check src/mesh-planner.mjs && node --check src/telemetry-model.mjs && node --check src/simulator.mjs && node --check tests/run.mjs && node --check tests/mesh-run.mjs && node --check tests/telemetry-sim-run.mjs && node --check examples/simulate-churn.mjs"
   }
 }
